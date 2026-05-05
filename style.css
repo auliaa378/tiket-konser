@@ -1,0 +1,141 @@
+:root {
+    --bg:#0B0D1A; --bg2:#111427; --card:rgba(255,255,255,0.04);
+    --glass:rgba(255,255,255,0.06); --glass-b:rgba(255,255,255,0.08);
+    --g1:#FF416C; --g2:#FF4B2B; --g3:#00B4DB; --g4:#0083B0;
+    --w1:#F7971E; --w2:#FFD200; --p1:#A18CD1; --p2:#FBC2EB;
+    --text:#F1F2F6; --muted:#8892B0; --border:rgba(255,255,255,0.07);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    transition:background .4s
+}
+
+h1,h2,h3,h4,h5,h6{font-family:'Outfit',sans-serif}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+
+/* Gradient text */
+.gt-fire{
+    background:linear-gradient(135deg,var(--g1),var(--g2),var(--w2));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text
+}
+
+.gt-ice{
+    background:linear-gradient(135deg,var(--g3),var(--g4),#7FDBFF);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text
+}
+
+.gt-warm{
+    background:linear-gradient(135deg,var(--w1),var(--w2));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text
+}
+
+.gt-purple{
+    background:linear-gradient(135deg,var(--p1),var(--p2));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text
+}
+
+/* Glow */
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:.3;
+    pointer-events:none;
+    animation:gd 14s ease-in-out infinite
+}
+
+.glow-1{width:500px;height:500px;background:var(--g1);top:-200px;left:-100px}
+.glow-2{width:450px;height:450px;background:var(--g3);bottom:-150px;right:-80px;animation-delay:-5s;animation-duration:17s}
+.glow-3{width:350px;height:350px;background:var(--w2);top:40%;left:60%;animation-delay:-9s;animation-duration:20s;opacity:.15}
+
+@keyframes gd{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(50px,-40px) scale(1.08)}
+    66%{transform:translate(-30px,30px) scale(.92)}
+}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+.anim-fu{animation:fadeUp .6s ease forwards}
+.anim-fi{animation:fadeIn .5s ease forwards}
+.anim-si{animation:scaleIn .4s ease forwards}
+
+/* Card */
+.poster-card{
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--glass-b);
+    transition:.4s
+}
+
+.poster-card:hover{
+    transform:translateY(-10px) scale(1.01);
+}
+
+/* Buttons */
+.btn-fire{
+    background:linear-gradient(135deg,var(--g1),var(--g2));
+    color:#fff;
+    font-weight:600;
+    padding:10px 24px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer
+}
+
+.btn-ice{
+    background:linear-gradient(135deg,var(--g3),var(--g4));
+    color:#fff;
+    font-weight:600;
+    padding:10px 24px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer
+}
+
+.btn-warm{
+    background:linear-gradient(135deg,var(--w1),var(--w2));
+    color:#000;
+    font-weight:700;
+    padding:10px 24px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer
+}
+
+/* Input */
+.ipt{
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--glass-b);
+    color:var(--text);
+    padding:11px 14px;
+    border-radius:10px;
+    width:100%;
+    outline:none
+}
+
+.ipt:focus{
+    border-color:var(--g3);
+}

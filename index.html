@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="stylesheet" href="style.css">
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans&family=Outfit&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusikTix — Tiket Konser Musik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { display: ['Outfit'], body: ['DM Sans'] } } } }
+    </script>
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50" style="background:rgba(11,13,26,.82);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+        <a href="#" onclick="go('home')" class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--g1),var(--g3))"><i class="fa-solid fa-music text-white text-sm"></i></div>
+            <span class="font-display font-800 text-lg tracking-tight">Musik<span class="gt-ice">Tix</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-7">
+            <a href="#" onclick="go('home')" class="nav-link active" data-nav="home"><i class="fa-solid fa-house mr-1.5 text-xs"></i>Home</a>
+            <a href="#" onclick="go('konser')" class="nav-link" data-nav="konser"><i class="fa-solid fa-guitar mr-1.5 text-xs"></i>Konser</a>
+            <a href="#" onclick="go('admin')" class="nav-link" data-nav="admin"><i class="fa-solid fa-shield-halved mr-1.5 text-xs"></i>Admin</a>
+            <a href="#" onclick="go('profile')" class="nav-link" data-nav="profile"><i class="fa-solid fa-user mr-1.5 text-xs"></i>Profile</a>
+        </div>
+        <button onclick="document.getElementById('mob-menu').classList.toggle('hidden')" class="md:hidden text-zinc-400 hover:text-white text-xl" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+    <div id="mob-menu" class="hidden md:hidden border-t px-4 pb-4 pt-2" style="border-color:var(--border);background:rgba(11,13,26,.95)">
+        <a href="#" onclick="go('home');document.getElementById('mob-menu').classList.add('hidden')" class="block py-2.5 text-sm text-zinc-300 hover:text-white"><i class="fa-solid fa-house mr-2 w-5"></i>Home</a>
+        <a href="#" onclick="go('konser');document.getElementById('mob-menu').classList.add('hidden')" class="block py-2.5 text-sm text-zinc-300 hover:text-white"><i class="fa-solid fa-guitar mr-2 w-5"></i>Konser</a>
+        <a href="#" onclick="go('admin');document.getElementById('mob-menu').classList.add('hidden')" class="block py-2.5 text-sm text-zinc-300 hover:text-white"><i class="fa-solid fa-shield-halved mr-2 w-5"></i>Admin</a>
+        <a href="#" onclick="go('profile');document.getElementById('mob-menu').classList.add('hidden')" class="block py-2.5 text-sm text-zinc-300 hover:text-white"><i class="fa-solid fa-user mr-2 w-5"></i>Profile</a>
+    </div>
+</nav>
+
+<main class="pt-16">
+
+<!-- HOME -->
+<div id="v-home" class="v">
+    <section class="relative overflow-hidden py-24 sm:py-32 px-4">
+        <div class="glow glow-1"></div><div class="glow glow-2"></div><div class="glow glow-3"></div>
+        <div class="music-notes"><i class="note fa-solid fa-music"></i><i class="note fa-solid fa-music"></i><i class="note fa-solid fa-music"></i><i class="note fa-solid fa-music"></i><i class="note fa-solid fa-music"></i><i class="note fa-solid fa-music"></i></div>
+        <div class="max-w-7xl mx-auto relative z-10 text-center">
+            <p class="text-sm font-semibold tracking-[.2em] uppercase mb-5 anim-fu" style="animation-delay:.1s;opacity:0;color:var(--g3)">Platform Tiket Konser #1 Indonesia</p>
+            <h1 class="hero-title font-display font-900 text-5xl sm:text-6xl lg:text-7xl leading-[1.1] mb-6 anim-fu" style="animation-delay:.2s;opacity:0">Rasakan <span class="gt-fire">Dahsyatnya</span><br>Konser <span class="gt-ice">Langsung</span></h1>
+            <p class="text-zinc-400 text-lg max-w-xl mx-auto mb-10 anim-fu" style="animation-delay:.35s;opacity:0">Temukan konser favoritmu, dapatkan tiket, dan nikmati pengalaman musik yang tak terlupakan.</p>
+            <div class="flex flex-wrap justify-center gap-4 mb-14 anim-fu" style="animation-delay:.5s;opacity:0">
+                <button onclick="go('konser')" class="btn-fire text-base px-8 py-3"><i class="fa-solid fa-ticket mr-2"></i>Jelajahi Konser</button>
+                <button onclick="go('profile')" class="btn-ghost text-base px-8 py-3"><i class="fa-solid fa-user mr-2"></i>Profile Saya</button>
+            </div>
+            <div class="flex flex-wrap justify-center gap-10 sm:gap-16 anim-fu" style="animation-delay:.65s;opacity:0">
+                <div class="text-center"><div id="s1" class="font-display font-800 text-3xl gt-fire">0</div><div class="text-zinc-500 text-sm mt-1">Konser</div></div>
+                <div class="text-center"><div id="s2" class="font-display font-800 text-3xl gt-ice">0</div><div class="text-zinc-500 text-sm mt-1">Tiket Terjual</div></div>
+                <div class="text-center"><div id="s3" class="font-display font-800 text-3xl gt-warm">0</div><div class="text-zinc-500 text-sm mt-1">Pendapatan</div></div>
+            </div>
+        </div>
+    </section>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <div class="flex items-center justify-between mb-6">
+            <div><h2 class="font-display font-800 text-2xl">Konser <span class="gt-fire">Populer</span></h2><p class="text-zinc-500 text-sm mt-1">Paling banyak dipesan</p></div>
+            <button onclick="go('konser')" class="btn-ghost btn-sm"><i class="fa-solid fa-arrow-right mr-1.5"></i>Lihat Semua</button>
+        </div>
+        <div id="home-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+</div>
+
+<!-- KONSER -->
+<div id="v-konser" class="v hidden">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <h2 class="font-display font-800 text-3xl mb-1">Semua <span class="gt-ice">Konser</span></h2>
+        <p class="text-zinc-500 text-sm mb-8">Temukan dan pesan tiket konser musik impianmu</p>
+        <div class="flex flex-col sm:flex-row gap-4 items-center mb-8">
+            <div class="relative flex-1 w-full"><i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600"></i><input type="text" id="src-k" placeholder="Cari konser atau artis..." class="ipt pl-11 w-full" oninput="renderKonser()"></div>
+            <div class="flex gap-2 flex-wrap justify-center" id="filter-btns">
+                <button onclick="setF('semua')" class="fbtn px-4 py-2 rounded-lg text-sm font-semibold transition-all" data-f="semua">Semua</button>
+                <button onclick="setF('VIP')" class="fbtn px-4 py-2 rounded-lg text-sm font-semibold transition-all" data-f="VIP">VIP</button>
+                <button onclick="setF('Festival')" class="fbtn px-4 py-2 rounded-lg text-sm font-semibold transition-all" data-f="Festival">Festival</button>
+                <button onclick="setF('Regular')" class="fbtn px-4 py-2 rounded-lg text-sm font-semibold transition-all" data-f="Regular">Regular</button>
+            </div>
+        </div>
+        <div id="konser-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        <div id="empty-k" class="hidden text-center py-20"><i class="fa-solid fa-face-sad-tear text-5xl text-zinc-700 mb-4"></i><p class="text-zinc-500">Tidak ada konser ditemukan.</p></div>
+    </section>
+</div>
+
+<!-- DETAIL -->
+<div id="v-detail" class="v hidden"><div id="detail-ct" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10"></div></div>
+
+<!-- ADMIN -->
+<div id="v-admin" class="v hidden">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+            <div><h2 class="font-display font-800 text-3xl">Panel <span class="gt-warm">Admin</span></h2><p class="text-zinc-500 text-sm mt-1">Kelola data konser — tambah, edit, hapus, ubah poster</p></div>
+            <button onclick="openForm()" class="btn-warm"><i class="fa-solid fa-plus mr-2"></i>Tambah Konser</button>
+        </div>
+        <div class="relative mb-6 max-w-sm"><i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600"></i><input type="text" id="src-a" placeholder="Cari..." class="ipt pl-11" oninput="renderAdmin()"></div>
+        <div class="atbl-wrap glass rounded-2xl overflow-hidden">
+            <table class="atbl" id="adm-tbl"><thead><tr><th>No</th><th>Poster</th><th>Konser</th><th>Artis</th><th>Venue</th><th>Tgl</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="adm-body"></tbody></table>
+        </div>
+        <div id="empty-a" class="hidden text-center py-16"><i class="fa-solid fa-database text-4xl text-zinc-700 mb-4"></i><p class="text-zinc-500">Belum ada data.</p></div>
+    </section>
+</div>
+
+<!-- PROFILE -->
+<div id="v-profile" class="v hidden">
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <h2 class="font-display font-800 text-3xl mb-8">Profil <span class="gt-purple">Saya</span></h2>
+        <!-- Kartu Profil -->
+        <div class="glass rounded-2xl p-6 sm:p-8 mb-8 grad-border relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10" style="background:linear-gradient(135deg,var(--g1),var(--g3));filter:blur(80px);transform:translate(30%,-30%)"></div>
+            <div class="relative flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                <div class="avatar-ring flex-shrink-0"><img src="https://picsum.photos/seed/user-avatar-cool/200/200" alt="Avatar" class="w-24 h-24 rounded-full object-cover"></div>
+                <div class="text-center sm:text-left flex-1">
+                    <h3 class="font-display font-800 text-2xl">Rizky Pratama</h3>
+                    <p class="text-zinc-400 text-sm mt-1"><i class="fa-solid fa-envelope mr-1.5 text-xs" style="color:var(--g3)"></i>rizky.pratama@email.com</p>
+                    <p class="text-zinc-400 text-sm"><i class="fa-solid fa-phone mr-1.5 text-xs" style="color:var(--g3)"></i>0812-3456-7890</p>
+                    <p class="text-zinc-400 text-sm"><i class="fa-solid fa-location-dot mr-1.5 text-xs" style="color:var(--g3)"></i>Jakarta Selatan</p>
+                    <div class="flex flex-wrap gap-2 mt-4 justify-center sm:justify-start">
+                        <span class="text-xs px-3 py-1 rounded-full font-medium" style="background:rgba(255,65,108,.12);color:var(--g1)">Music Enthusiast</span>
+                        <span class="text-xs px-3 py-1 rounded-full font-medium" style="background:rgba(0,180,219,.12);color:var(--g3)">Member 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Statistik -->
+        <div class="grid grid-cols-3 gap-4 mb-8">
+            <div class="glass rounded-xl p-5 text-center"><div class="w-10 h-10 rounded-lg mx-auto mb-3 flex items-center justify-center" style="background:rgba(255,65,108,.12)"><i class="fa-solid fa-ticket" style="color:var(--g1)"></i></div><div id="p-tiket" class="font-display font-800 text-2xl gt-fire">0</div><div class="text-zinc-500 text-xs mt-1">Tiket Dibeli</div></div>
+            <div class="glass rounded-xl p-5 text-center"><div class="w-10 h-10 rounded-lg mx-auto mb-3 flex items-center justify-center" style="background:rgba(0,180,219,.12)"><i class="fa-solid fa-calendar-check" style="color:var(--g3)"></i></div><div id="p-konser" class="font-display font-800 text-2xl gt-ice">0</div><div class="text-zinc-500 text-xs mt-1">Konser</div></div>
+            <div class="glass rounded-xl p-5 text-center"><div class="w-10 h-10 rounded-lg mx-auto mb-3 flex items-center justify-center" style="background:rgba(247,151,30,.12)"><i class="fa-solid fa-wallet" style="color:var(--w1)"></i></div><div id="p-total" class="font-display font-800 text-2xl gt-warm">0</div><div class="text-zinc-500 text-xs mt-1">Total Belanja</div></div>
+        </div>
+
+        <!-- ===== KUSTOMISASI WARNA ===== -->
+        <div class="glass rounded-2xl p-6 sm:p-8 mb-8">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,var(--g1),var(--g3))"><i class="fa-solid fa-palette text-white"></i></div>
+                <div><h3 class="font-display font-700 text-xl">Kustomisasi Warna</h3><p class="text-zinc-500 text-xs">Ubah tema warna aplikasi sesuai seleramu</p></div>
+            </div>
+            <!-- Preset Tema -->
+            <div class="mb-6">
+                <p class="text-sm font-medium text-zinc-300 mb-3">Preset Tema</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="preset-list"></div>
+            </div>
+            <!-- Color Pickers -->
+            <div>
+                <p class="text-sm font-medium text-zinc-300 mb-3">Warna Kustom</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="color-pickers"></div>
+            </div>
+            <div class="flex gap-3 mt-6">
+                <button onclick="resetTheme()" class="btn-ghost btn-sm flex-1 text-center"><i class="fa-solid fa-rotate-left mr-1.5"></i>Reset Default</button>
+                <button onclick="saveTheme()" class="btn-ice btn-sm flex-1 text-center"><i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Tema</button>
+            </div>
+        </div>
+
+        <!-- Riwayat -->
+        <h3 class="font-display font-700 text-xl mb-4">Riwayat <span class="gt-ice">Pembelian</span></h3>
+        <div id="prof-list" class="space-y-4"></div>
+        <div id="empty-p" class="hidden text-center py-16"><i class="fa-solid fa-receipt text-5xl text-zinc-700 mb-4"></i><p class="text-zinc-500 mb-4">Belum ada pembelian.</p><button onclick="go('konser')" class="btn-ice btn-sm"><i class="fa-solid fa-guitar mr-1.5"></i>Jelajahi Konser</button></div>
+    </section>
+</div>
+</main>
+
+<!-- MODAL: FORM KONSER (dengan edit foto) -->
+<div id="m-form" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" style="background:rgba(0,0,0,.65);backdrop-filter:blur(8px)" role="dialog" aria-modal="true">
+    <div class="glass rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto anim-si">
+        <div class="flex items-center justify-between p-6" style="border-bottom:1px solid var(--border)">
+            <h3 id="ftitle" class="font-display font-700 text-xl">Tambah Konser</h3>
+            <button onclick="clM('m-form')" class="text-zinc-500 hover:text-white text-xl" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="cform" onsubmit="saveC(event)" class="p-6 space-y-4">
+            <input type="hidden" id="f-id">
+            <!-- Upload/Ubah Poster -->
+            <div>
+                <label class="block text-sm font-medium text-zinc-300 mb-1.5"><i class="fa-solid fa-image mr-1.5" style="color:var(--g3)"></i>URL Poster / Foto Konser</label>
+                <input type="url" id="f-img" class="ipt" placeholder="https://contoh.com/poster.jpg (paste link gambar)" oninput="previewImg()">
+                <p class="text-[11px] text-zinc-600 mt-1">Paste link gambar dari internet. Jika kosong, akan digunakan gambar acak.</p>
+                <div class="img-preview mt-3" id="img-preview" onclick="document.getElementById('f-img').focus()">
+                    <div class="placeholder-text"><i class="fa-solid fa-cloud-arrow-up text-2xl mb-2 block" style="color:var(--muted)"></i>Paste URL gambar di atas untuk preview</div>
+                </div>
+            </div>
+            <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Nama Konser <span class="text-red-400">*</span></label><input type="text" id="f-nama" class="ipt" placeholder="cth: Galaxy Tour 2025" required></div>
+            <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Artis <span class="text-red-400">*</span></label><input type="text" id="f-artis" class="ipt" placeholder="cth: Coldplay" required></div>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Venue <span class="text-red-400">*</span></label><input type="text" id="f-venue" class="ipt" placeholder="cth: GBK" required></div>
+                <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Kategori <span class="text-red-400">*</span></label><select id="f-kat" class="ipt" required><option value="">Pilih</option><option value="VIP">VIP</option><option value="Festival">Festival</option><option value="Regular">Regular</option></select></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Tanggal <span class="text-red-400">*</span></label><input type="date" id="f-tgl" class="ipt" required></div>
+                <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Waktu <span class="text-red-400">*</span></label><input type="time" id="f-jam" class="ipt" required></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Harga (Rp) <span class="text-red-400">*</span></label><input type="number" id="f-harga" class="ipt" placeholder="850000" min="10000" required></div>
+                <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Total Kursi <span class="text-red-400">*</span></label><input type="number" id="f-kursi" class="ipt" placeholder="500" min="1" required></div>
+            </div>
+            <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Deskripsi</label><textarea id="f-desc" class="ipt" rows="3" placeholder="Deskripsi konser..."></textarea></div>
+            <div class="flex gap-3 pt-2">
+                <button type="submit" class="btn-warm flex-1">Simpan</button>
+                <button type="button" onclick="clM('m-form')" class="btn-ghost flex-1">Batal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: BELI -->
+<div id="m-buy" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" style="background:rgba(0,0,0,.65);backdrop-filter:blur(8px)" role="dialog" aria-modal="true">
+    <div class="glass rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto anim-si">
+        <div class="flex items-center justify-between p-6" style="border-bottom:1px solid var(--border)"><h3 class="font-display font-700 text-xl">Beli <span class="gt-fire">Tiket</span></h3><button onclick="clM('m-buy')" class="text-zinc-500 hover:text-white text-xl" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
+        <form id="bform" onsubmit="buyTicket(event)" class="p-6 space-y-4">
+            <input type="hidden" id="b-id"><div id="b-info" class="glass rounded-xl p-4"></div>
+            <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Nama Lengkap <span class="text-red-400">*</span></label><input type="text" id="b-nama" class="ipt" placeholder="Nama KTP" required></div>
+            <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Email <span class="text-red-400">*</span></label><input type="email" id="b-email" class="ipt" placeholder="email@contoh.com" required></div>
+            <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">No. Telepon <span class="text-red-400">*</span></label><input type="tel" id="b-telp" class="ipt" placeholder="08xxxxxxxxxx" required></div>
+            <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Jumlah Tiket <span class="text-red-400">*</span></label><div class="flex items-center gap-3"><button type="button" onclick="adjQ(-1)" class="w-10 h-10 rounded-lg flex items-center justify-center text-lg" style="border:1px solid var(--glass-b);color:var(--muted)">−</button><input type="number" id="b-qty" class="ipt text-center w-20" value="1" min="1" oninput="calcTotal()" required><button type="button" onclick="adjQ(1)" class="w-10 h-10 rounded-lg flex items-center justify-center text-lg" style="border:1px solid var(--glass-b);color:var(--muted)">+</button><span id="b-max" class="text-xs text-zinc-500"></span></div></div>
+            <div><label class="block text-sm font-medium text-zinc-300 mb-1.5">Metode Bayar <span class="text-red-400">*</span></label><select id="b-pay" class="ipt" required><option value="">Pilih</option><option value="Transfer Bank">Transfer Bank</option><option value="E-Wallet">E-Wallet</option><option value="QRIS">QRIS</option><option value="Kartu Kredit">Kartu Kredit</option></select></div>
+            <div class="glass rounded-xl p-4 flex items-center justify-between"><span class="text-zinc-400 font-medium">Total</span><span id="b-total" class="font-display font-800 text-2xl gt-warm">Rp 0</span></div>
+            <div class="flex gap-3 pt-2"><button type="submit" class="btn-fire flex-1"><i class="fa-solid fa-lock mr-2 text-xs"></i>Bayar Sekarang</button><button type="button" onclick="clM('m-buy')" class="btn-ghost flex-1">Batal</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: TIKET -->
+<div id="m-tkt" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" style="background:rgba(0,0,0,.65);backdrop-filter:blur(8px)" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md anim-si"><div id="tkt-ct" class="tkt-card"></div><div class="text-center mt-4"><button onclick="clM('m-tkt')" class="btn-ghost btn-sm">Tutup</button></div></div>
+</div>
+
+<!-- MODAL: HAPUS -->
+<div id="m-del" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" style="background:rgba(0,0,0,.65);backdrop-filter:blur(8px)" role="dialog" aria-modal="true">
+    <div class="glass rounded-2xl w-full max-w-sm anim-si p-6 text-center">
+        <div class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center" style="background:rgba(255,65,108,.12)"><i class="fa-solid fa-trash text-2xl" style="color:var(--g1)"></i></div>
+        <h3 class="font-display font-700 text-xl mb-2">Hapus Konser?</h3><p class="text-zinc-500 text-sm mb-6">Data yang dihapus tidak bisa dikembalikan.</p>
+        <input type="hidden" id="d-id"><div class="flex gap-3"><button onclick="clM('m-del')" class="btn-ghost flex-1">Batal</button><button onclick="doDel()" class="btn-fire flex-1">Hapus</button></div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toasts" class="fixed top-20 right-4 z-[70] space-y-3 w-80 pointer-events-none"></div>
+
+<!-- Footer -->
+<footer style="border-top:1px solid var(--border)" class="py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-600">
+        <div class="flex items-center gap-2"><div class="w-6 h-6 rounded-md flex items-center justify-center" style="background:linear-gradient(135deg,var(--g1),var(--g3))"><i class="fa-solid fa-music text-white text-[9px]"></i></div><span class="font-display font-700 text-zinc-400">MusikTix</span></div>
+        <p>&copy; 2025 MusikTix. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+/* ===== DATA KONSER AWAL ===== */
+const INIT=[
+    {id:1,nama:"Manusia Tour 2025",artis:"Tulus",venue:"ICE BSD, Tangerang",tanggal:"2025-08-15",waktu:"19:00",kategori:"VIP",harga:2500000,totalKursi:300,terjual:187,deskripsi:"Konser solo Tulus memperingati album 'Manusia'. Disertai orkestra lengkap dan visual panggung megah.",img:"https://picsum.photos/seed/tulus-concert-stage/600/400"},
+    {id:2,nama:"Dewa 19 Reunion",artis:"Dewa 19",venue:"GBK Madya, Jakarta",tanggal:"2025-09-20",waktu:"18:30",kategori:"Festival",harga:850000,totalKursi:5000,terjual:3240,deskripsi:"Konser reuni legendaris Dewa 19 dengan formasi lengkap. Hits terbaik dari era 90an hingga sekarang.",img:"https://picsum.photos/seed/dewa19-reunion-live/600/400"},
+    {id:3,nama:"Live Acoustic Night",artis:"Pamungkas",venue:"Grand City, Surabaya",tanggal:"2025-07-10",waktu:"19:30",kategori:"Regular",harga:450000,totalKursi:800,terjual:612,deskripsi:"Pamungkas membawakan lagu romantis dalam suasana akustik intimate di kota Surabaya.",img:"https://picsum.photos/seed/pamungkas-acoustic-sby/600/400"},
+    {id:4,nama:"Anniversary Tour",artis:"Sheila On 7",venue:"Jogja Expo Center",tanggal:"2025-10-05",waktu:"19:00",kategori:"Festival",harga:650000,totalKursi:3000,terjual:1560,deskripsi:"Anniversary Sheila On 7 dengan setlist lengkap dari era pertama hingga terbaru.",img:"https://picsum.photos/seed/sheila7-anniversary/600/400"},
+    {id:5,nama:"Sunset Beach Live",artis:"NOAH",venue:"Beach City, Bali",tanggal:"2025-11-22",waktu:"17:00",kategori:"VIP",harga:1800000,totalKursi:400,terjual:390,deskripsi:"NOAH di tepi pantai Bali dengan sunset view. Pengalaman musik yang tak terlupakan.",img:"https://picsum.photos/seed/noah-bali-sunset/600/400"},
+    {id:6,nama:"Rap Party Night",artis:"Ramengvrl",venue:"Kasablanka, Jakarta",tanggal:"2025-08-30",waktu:"21:00",kategori:"Regular",harga:350000,totalKursi:1200,terjual:430,deskripsi:"Night party spesial Ramengvrl dengan DJ set dan penampilan tamu hip-hop Indonesia.",img:"https://picsum.photos/seed/ramengvrl-party-jkt/600/400"},
+    {id:7,nama:"Midnight Orchestra",artis:"HIVI!",venue:"Senayan, Jakarta",tanggal:"2025-12-14",waktu:"20:00",kategori:"Festival",harga:550000,totalKursi:2000,terjual:780,deskripsi:"HIVI! tampil full orkestra membawakan aransemen baru dari semua lagu hits mereka.",img:"https://picsum.photos/seed/hivi-orchestra-jkt/600/400"},
+    {id:8,nama:"Rock N Roll Night",artis:"Slank",venue:"Trans Studio, Bandung",tanggal:"2025-09-07",waktu:"19:30",kategori:"Regular",harga:400000,totalKursi:1500,terjual:1100,deskripsi:"Slank manggung full energy di Bandung. Setlist spesial album terbaru dan legendaris.",img:"https://picsum.photos/seed/slank-rock-bandung/600/400"}
+];
+
+/* ===== PRESET TEMA WARNA ===== */
+const PRESETS=[
+    {name:"Neon Fire",colors:{g1:"#FF416C",g2:"#FF4B2B",g3:"#00B4DB",g4:"#0083B0",w1:"#F7971E",w2:"#FFD200",p1:"#A18CD1",p2:"#FBC2EB",bg:"#0B0D1A"}},
+    {name:"Hijau Emas",colors:{g1:"#11998E",g2:"#38EF7D",g3:"#F2994A",g4:"#F2C94C",w1:"#F7971E",w2:"#FFD200",p1:"#667EEA",p2:"#764BA2",bg:"#0A0F0D"}},
+    {name:"Magenta Frost",colors:{g1:"#E91E63",g2:"#F06292",g3:"#00E5FF",g4:"#18FFFF",w1:"#FF6D00",w2:"#FFAB00",p1:"#CE93D8",p2:"#F48FB1",bg:"#0D0A14"}},
+    {name:"Coklat Hangat",colors:{g1:"#D4A574",g2:"#C68B59",g3:"#8D6E63",g4:"#6D4C41",w1:"#FFB74D",w2:"#FFF176",p1:"#BCAAA4",p2:"#D7CCC8",bg:"#12100E"}},
+    {name:"Ungu Ekstrim",colors:{g1:"#7C3AED",g2:"#A855F7",g3:"#06B6D4",g4:"#22D3EE",w1:"#F59E0B",w2:"#FCD34D",p1:"#C084FC",p2:"#E879F9",bg:"#0C0A18"}},
+    {name:"Merah Putih",colors:{g1:"#DC2626",g2:"#EF4444",g3:"#FAFAFA",g4:"#E5E7EB",w1:"#F59E0B",w2:"#FBBF24",p1:"#F87171",p2:"#FCA5A5",bg:"#111111"}},
+    {name:"Ocean Deep",colors:{g1:"#0EA5E9",g2:"#38BDF8",g3:"#14B8A6",g4:"#2DD4BF",w1:"#F59E0B",w2:"#FCD34D",p1:"#818CF8",p2:"#A5B4FC",bg:"#06101A"}},
+    {name:"Sunset Bali",colors:{g1:"#F97316",g2:"#FB923C",g3:"#FBBF24",g4:"#FDE68A",w1:"#EF4444",g1:"#F97316",w2:"#FDE68A",p1:"#FDA4AF",p2:"#FECDD3",bg:"#140E08"}}
+];
+
+/* ===== COLOR CONFIG UNTUK PICKER ===== */
+const COLOR_CFG=[
+    {key:"g1",label:"Api 1",icon:"fa-fire"},
+    {key:"g2",label:"Api 2",icon:"fa-fire-flame-curved"},
+    {key:"g3",label:"Es 1",icon:"fa-snowflake"},
+    {key:"g4",label:"Es 2",icon:"fa-icicles"},
+    {key:"w1",label:"Hangat 1",icon:"fa-sun"},
+    {key:"w2",label:"Hangat 2",icon:"fa-bolt"},
+    {key:"p1",label:"Ungu 1",icon:"fa-gem"},
+    {key:"p2",label:"Ungu 2",icon:"fa-star"},
+    {key:"bg",label:"Background",icon:"fa-moon"}
+];
+
+/* ===== STATE ===== */
+let C=[],P=[],nId=9,nInv=2001,curV='home',aF='semua',activePreset=0;
+
+/* ===== DATA / THEME LOAD/SAVE ===== */
+function ld(){
+    const a=localStorage.getItem('mt_c'),b=localStorage.getItem('mt_p'),c=localStorage.getItem('mt_ni'),d=localStorage.getItem('mt_nv');
+    C=a?JSON.parse(a):JSON.parse(JSON.stringify(INIT));
+    P=b?JSON.parse(b):[];
+    nId=c?+c:9; nInv=d?+d:2001;
+}
+function sv(){localStorage.setItem('mt_c',JSON.stringify(C));localStorage.setItem('mt_p',JSON.stringify(P));localStorage.setItem('mt_ni',''+nId);localStorage.setItem('mt_nv',''+nInv);}
+
+function loadTheme(){
+    const t=localStorage.getItem('mt_theme');
+    if(t){try{applyTheme(JSON.parse(t));}catch(e){}}
+    const pi=localStorage.getItem('mt_preset');
+    if(pi!==null)activePreset=+pi;
+}
+function saveThemeToStorage(){
+    const theme={};
+    COLOR_CFG.forEach(c=>theme[c.key]=getComputedStyle(document.documentElement).getPropertyValue('--'+c.key).trim());
+    localStorage.setItem('mt_theme',JSON.stringify(theme));
+    localStorage.setItem('mt_preset',''+activePreset);
+    toast('Tema berhasil disimpan!','success');
+}
+function applyTheme(colors){
+    const r=document.documentElement.style;
+    Object.keys(colors).forEach(k=>r.setProperty('--'+k,colors[k]));
+    document.body.style.background=colors.bg||'var(--bg)';
+}
+function resetTheme(){
+    activePreset=0;
+    applyTheme(PRESETS[0].colors);
+    localStorage.removeItem('mt_theme');
+    localStorage.setItem('mt_preset','0');
+    renderColorPickers();
+    renderPresets();
+    toast('Tema direset ke default','info');
+}
+function saveTheme(){saveThemeToStorage();}
+function selectPreset(idx){
+    activePreset=idx;
+    applyTheme(PRESETS[idx].colors);
+    renderColorPickers();
+    renderPresets();
+}
+
+/* ===== UTIL ===== */
+const fRp=n=>'Rp '+Number(n).toLocaleString('id-ID');
+const fTgl=d=>{const x=new Date(d+'T00:00:00');return x.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});};
+const fTglFull=d=>{const x=new Date(d+'T00:00:00');return x.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});};
+const sisa=c=>c.totalKursi-c.terjual;
+const prsn=c=>Math.round(c.terjual/c.totalKursi*100);
+const stkClr=c=>{const s=sisa(c);return s===0?'var(--g1)':s<c.totalKursi*.2?'var(--w1)':'var(--g3)';};
+
+/* ===== TOAST ===== */
+function toast(msg,type='success'){
+    const ct=document.getElementById('toasts');
+    const cls={success:'border-l-4 border-emerald-400',error:'border-l-4 border-red-400',info:'border-l-4 border-cyan-400'};
+    const ico={success:'fa-circle-check text-emerald-400',error:'fa-circle-xmark text-red-400',info:'fa-circle-info text-cyan-400'};
+    const t=document.createElement('div');
+    t.className=`pointer-events-auto toast-in flex items-center gap-3 p-4 rounded-xl ${cls[type]}`;
+    t.style.cssText='background:rgba(20,22,40,0.95);backdrop-filter:blur(12px);';
+    t.innerHTML=`<i class="fa-solid ${ico[type]}"></i><span class="text-sm text-zinc-200 flex-1">${msg}</span>`;
+    ct.appendChild(t);
+    setTimeout(()=>{t.classList.replace('toast-in','toast-out');setTimeout(()=>t.remove(),300);},3200);
+}
+
+/* ===== NAVIGASI ===== */
+function go(v,d){
+    curV=v;
+    document.querySelectorAll('.v').forEach(e=>e.classList.add('hidden'));
+    const el=document.getElementById('v-'+v);if(el){el.classList.remove('hidden');el.style.animation='none';el.offsetHeight;el.style.animation='fadeIn .4s ease';}
+    document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+    const an=document.querySelector(`.nav-link[data-nav="${v}"]`);if(an)an.classList.add('active');
+    if(v==='home')renderHome();
+    else if(v==='konser')renderKonser();
+    else if(v==='detail')renderDetail(d);
+    else if(v==='admin')renderAdmin();
+    else if(v==='profile')renderProfile();
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== RENDER: HOME ===== */
+function renderHome(){
+    animN('s1',C.length);animN('s2',C.reduce((a,c)=>a+c.terjual,0));animN('s3',P.reduce((a,p)=>a+p.total,0),true);
+    const top=[...C].sort((a,b)=>b.terjual-a.terjual).slice(0,6);
+    document.getElementById('home-grid').innerHTML=top.map((c,i)=>pCard(c,i)).join('');
+}
+function animN(id,target,cur=false){
+    const el=document.getElementById(id);if(!el)return;const dur=1200,st=performance.now();
+    (function tick(now){const p=Math.min((now-st)/dur,1),e=1-Math.pow(1-p,3),v=Math.round(target*e);el.textContent=cur?fRp(v):v.toLocaleString('id-ID');if(p<1)requestAnimationFrame(tick);})(st);
+}
+
+/* ===== RENDER: KONSER ===== */
+function renderKonser(){
+    const q=(document.getElementById('src-k')?.value||'').toLowerCase();
+    let fl=C.filter(c=>{const ms=c.nama.toLowerCase().includes(q)||c.artis.toLowerCase().includes(q)||c.venue.toLowerCase().includes(q);const mf=aF==='semua'||c.kategori===aF;return ms&&mf;});
+    const g=document.getElementById('konser-grid'),e=document.getElementById('empty-k');
+    if(!fl.length){g.innerHTML='';e.classList.remove('hidden');return;}e.classList.add('hidden');
+    g.innerHTML=fl.map((c,i)=>pCard(c,i)).join('');
+}
+function setF(f){
+    aF=f;
+    document.querySelectorAll('.fbtn').forEach(b=>{const act=b.dataset.f===f;if(act){b.style.background='linear-gradient(135deg,var(--g1),var(--g3))';b.style.color='#fff';b.style.border='none';}else{b.style.background='transparent';b.style.color='var(--muted)';b.style.border='1px solid var(--glass-b)';}});
+    renderKonser();
+}
+
+/* ===== POSTER CARD ===== */
+function pCard(c,i){
+    const s=sisa(c),so=s===0;
+    return `<div class="poster-card anim-fu" style="animation-delay:${i*.07}s;opacity:0">
+        <div class="relative h-56 overflow-hidden">
+            <img src="${c.img}" alt="${c.nama}" class="poster-img w-full h-full object-cover" loading="lazy" onerror="this.src='https://picsum.photos/seed/fb${c.id}/600/400'">
+            <div class="poster-ov"></div>
+            <span class="absolute top-3 left-3 badge-${c.kategori.toLowerCase()} text-[11px] px-3 py-1 rounded-full">${c.kategori}</span>
+            ${so?'<span class="absolute top-3 right-3 text-[11px] px-3 py-1 rounded-full font-bold" style="background:rgba(255,65,108,.9);color:#fff">SOLD OUT</span>':''}
+            <div class="absolute bottom-4 left-4 right-4"><h3 class="font-display font-800 text-lg leading-tight">${c.nama}</h3><p class="text-sm mt-0.5" style="color:var(--g3)">${c.artis}</p></div>
+        </div>
+        <div class="p-4 space-y-2.5">
+            <div class="flex items-center gap-2 text-xs text-zinc-400"><i class="fa-solid fa-location-dot w-4 text-center" style="color:var(--w1)"></i><span class="truncate">${c.venue}</span></div>
+            <div class="flex items-center gap-2 text-xs text-zinc-400"><i class="fa-regular fa-calendar w-4 text-center" style="color:var(--w1)"></i><span>${fTgl(c.tanggal)}, ${c.waktu}</span></div>
+            <div class="flex items-center justify-between"><span class="font-display font-800 gt-warm">${fRp(c.harga)}</span><span class="text-xs ${so?'text-red-400':'text-zinc-500'}">${so?'Habis':'Sisa '+s}</span></div>
+            <div class="stk-bar"><div class="stk-fill" style="width:${prsn(c)}%;background:${stkClr(c)}"></div></div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="go('detail',${c.id})" class="btn-ghost btn-sm flex-1 text-center"><i class="fa-solid fa-eye mr-1"></i>Detail</button>
+                <button onclick="openBuy(${c.id})" class="btn-fire btn-sm flex-1 text-center" ${so?'disabled style="opacity:.35;cursor:not-allowed"':''}><i class="fa-solid fa-cart-shopping mr-1"></i>${so?'Habis':'Beli'}</button>
+            </div>
+        </div>
+    </div>`;
+}
+
+/* ===== RENDER: DETAIL ===== */
+function renderDetail(id){
+    const c=C.find(x=>x.id===id);if(!c){go('home');return;}
+    const s=sisa(c),so=s===0;
+    document.getElementById('detail-ct').innerHTML=`
+        <button onclick="go('konser')" class="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors text-sm mb-6 group"><i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>Kembali</button>
+        <div class="relative rounded-2xl overflow-hidden h-72 sm:h-96 mb-8">
+            <img src="${c.img}" alt="${c.nama}" class="w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/fb${c.id}/800/400'">
+            <div class="absolute inset-0" style="background:linear-gradient(180deg,transparent 20%,rgba(11,13,26,.92) 100%)"></div>
+            <div class="absolute bottom-6 left-6 right-6"><span class="badge-${c.kategori.toLowerCase()} text-xs px-3 py-1 rounded-full mb-3 inline-block">${c.kategori}</span><h1 class="font-display font-900 text-3xl sm:text-4xl mb-1">${c.nama}</h1><p class="text-xl" style="color:var(--g3)">${c.artis}</p></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="glass rounded-xl p-6"><h2 class="font-display font-700 text-lg mb-3">Tentang Konser</h2><p class="text-zinc-400 leading-relaxed">${c.deskripsi||'Belum ada deskripsi.'}</p></div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    ${[['fa-location-dot','Venue',c.venue],['fa-calendar','Tanggal',fTglFull(c.tanggal)],['fa-clock','Waktu',c.waktu+' WIB'],['fa-ticket','Kategori',c.kategori]].map(([ic,lb,vl])=>`<div class="glass rounded-xl p-4 text-center"><i class="fa-solid ${ic} text-xl mb-2" style="color:var(--w1)"></i><p class="text-[11px] text-zinc-500 mb-0.5">${lb}</p><p class="text-sm font-medium leading-tight">${vl}</p></div>`).join('')}
+                </div>
+            </div>
+            <div class="lg:col-span-1"><div class="glass rounded-xl p-6 sticky top-24 space-y-5 grad-border">
+                <div class="text-center pb-4" style="border-bottom:1px solid var(--border)"><p class="text-xs text-zinc-500 uppercase tracking-wider mb-1">Harga Tiket</p><p class="font-display font-900 text-3xl gt-warm">${fRp(c.harga)}</p><p class="text-xs text-zinc-500 mt-1">per tiket</p></div>
+                <div><div class="flex justify-between text-sm mb-2"><span class="text-zinc-400">Ketersediaan</span><span class="font-medium" style="color:${so?'var(--g1)':'var(--g3)'}">${so?'Sold Out':s+' tersisa'}</span></div><div class="stk-bar"><div class="stk-fill" style="width:${prsn(c)}%;background:${stkClr(c)}"></div></div><div class="flex justify-between text-xs text-zinc-600 mt-1"><span>${c.terjual} terjual</span><span>${c.totalKursi} total</span></div></div>
+                <button onclick="openBuy(${c.id})" class="btn-fire w-full text-center py-3.5 text-base ${so?'opacity-35 cursor-not-allowed':''}" ${so?'disabled':''}><i class="fa-solid fa-cart-shopping mr-2"></i>${so?'Sold Out':'Beli Tiket Sekarang'}</button>
+            </div></div>
+        </div>`;
+}
+
+/* ===== RENDER: ADMIN ===== */
+function renderAdmin(){
+    const q=(document.getElementById('src-a')?.value||'').toLowerCase();
+    let fl=C.filter(c=>c.nama.toLowerCase().includes(q)||c.artis.toLowerCase().includes(q)||c.venue.toLowerCase().includes(q));
+    const tb=document.getElementById('adm-body'),em=document.getElementById('empty-a'),tbl=document.getElementById('adm-tbl');
+    if(!fl.length){tbl.classList.add('hidden');em.classList.remove('hidden');return;}
+    tbl.classList.remove('hidden');em.classList.add('hidden');
+    tb.innerHTML=fl.map((c,i)=>`<tr>
+        <td class="text-zinc-500">${i+1}</td>
+        <td><img src="${c.img}" alt="" class="w-14 h-10 rounded-lg object-cover" onerror="this.src='https://picsum.photos/seed/fb${c.id}/100/100'"></td>
+        <td><p class="font-medium text-sm">${c.nama}</p><span class="badge-${c.kategori.toLowerCase()} text-[9px] px-2 py-0.5 rounded-full">${c.kategori}</span></td>
+        <td>${c.artis}</td>
+        <td class="text-zinc-400 text-xs">${c.venue}</td>
+        <td class="text-zinc-400 text-xs whitespace-nowrap">${fTgl(c.tanggal)}</td>
+        <td class="font-medium gt-warm whitespace-nowrap">${fRp(c.harga)}</td>
+        <td><div class="min-w-[80px]"><div class="flex justify-between text-[11px] mb-1"><span class="text-zinc-500">${sisa(c)}/${c.totalKursi}</span><span class="text-zinc-500">${prsn(c)}%</span></div><div class="stk-bar"><div class="stk-fill" style="width:${prsn(c)}%;background:${stkClr(c)}"></div></div></div></td>
+        <td><div class="flex gap-1.5">
+            <button onclick="go('detail',${c.id})" class="btn-ghost btn-xs px-2.5" title="Lihat"><i class="fa-solid fa-eye" style="color:var(--g3)"></i></button>
+            <button onclick="openForm(${c.id})" class="btn-ghost btn-xs px-2.5" title="Edit"><i class="fa-solid fa-pen" style="color:var(--w1)"></i></button>
+            <button onclick="askDel(${c.id})" class="btn-ghost btn-xs px-2.5" title="Hapus"><i class="fa-solid fa-trash" style="color:var(--g1)"></i></button>
+        </div></td>
+    </tr>`).join('');
+}
+
+/* ===== RENDER: PROFILE ===== */
+function renderProfile(){
+    const tt=P.reduce((a,p)=>a+p.qty,0),uc=new Set(P.map(p=>p.concertId)).size,tb=P.reduce((a,p)=>a+p.total,0);
+    document.getElementById('p-tiket').textContent=tt;document.getElementById('p-konser').textContent=uc;document.getElementById('p-total').textContent=fRp(tb);
+    renderPresets();renderColorPickers();
+    const list=document.getElementById('prof-list'),em=document.getElementById('empty-p');
+    if(!P.length){list.innerHTML='';em.classList.remove('hidden');return;}em.classList.add('hidden');
+    list.innerHTML=[...P].reverse().map((p,i)=>{const c=C.find(x=>x.id===p.concertId);return `<div class="glass rounded-xl p-5 anim-fu" style="animation-delay:${i*.05}s;opacity:0"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4"><div class="flex items-start gap-4"><div class="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,rgba(255,65,108,.15),rgba(0,180,219,.15))"><i class="fa-solid fa-ticket" style="color:var(--g1)"></i></div><div><p class="text-xs text-zinc-500 mb-0.5">${p.invoice} &middot; ${p.tglBeli}</p><h4 class="font-display font-700">${c?c.nama:'Konser Dihapus'}</h4><p class="text-sm text-zinc-400">${c?c.artis:'-'} &middot; ${p.qty} tiket &middot; ${p.pay}</p></div></div><div class="flex items-center gap-4 sm:flex-col sm:items-end"><div class="text-right"><p class="font-display font-800 text-lg gt-warm">${fRp(p.total)}</p><span class="inline-block text-[11px] px-2 py-0.5 rounded-full mt-1" style="background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.2)">Berhasil</span></div><button onclick="viewTkt('${p.invoice}')" class="btn-ice btn-sm"><i class="fa-solid fa-eye mr-1"></i>Tiket</button></div></div></div>`;}).join('');
+}
+
+/* ===== RENDER: PRESET TEMA ===== */
+function renderPresets(){
+    const el=document.getElementById('preset-list');
+    el.innerHTML=PRESETS.map((p,i)=>{
+        const act=i===activePreset;
+        return `<button type="button" onclick="selectPreset(${i})" class="preset-btn ${act?'active':''}">
+            <div class="flex items-center gap-3">
+                <div class="flex gap-1 flex-shrink-0">${[p.colors.g1,p.colors.g3,p.colors.w1,p.colors.p1].map(c=>`<div class="w-5 h-5 rounded-full" style="background:${c}"></div>`).join('')}</div>
+                <span class="font-medium text-sm">${p.name}</span>
+            </div>
+        </button>`;
+    }).join('');
+}
+
+/* ===== RENDER: COLOR PICKERS ===== */
+function renderColorPickers(){
+    const el=document.getElementById('color-pickers');
+    el.innerHTML=COLOR_CFG.map(c=>{
+        const val=getComputedStyle(document.documentElement).getPropertyValue('--'+c.key).trim();
+        return `<div class="flex items-center gap-3">
+            <div class="cpick" style="background:${val}"><input type="color" value="${val}" oninput="liveColor('${c.key}',this.value)" aria-label="${c.label}"></div>
+            <div><p class="text-sm font-medium">${c.label}</p><p class="text-[11px] text-zinc-500 font-mono">${val}</p></div>
+        </div>`;
+    }).join('');
+}
+function liveColor(key,val){
+    document.documentElement.style.setProperty('--'+key,val);
+    if(key==='bg')document.body.style.background=val;
+    renderColorPickers();
+}
+
+/* ===== PREVIEW GAMBAR DI FORM ===== */
+function previewImg(){
+    const url=document.getElementById('f-img').value.trim();
+    const box=document.getElementById('img-preview');
+    if(url){
+        box.innerHTML=`<img src="${url}" alt="Preview" onerror="this.parentElement.innerHTML='<div class=\\'placeholder-text\\'><i class=\\'fa-solid fa-triangle-exclamation text-xl mb-2 block\\' style=\\'color:var(--g1)\\'></i>Gambar tidak bisa dimuat<br><span class=\\'text-[11px]\\'>Pastikan URL benar dan gambar bisa diakses</span></div>'"><button type="button" class="remove-img" onclick="event.stopPropagation();clearImg()" aria-label="Hapus gambar"><i class="fa-solid fa-xmark"></i></button>`;
+    } else {
+        box.innerHTML=`<div class="placeholder-text"><i class="fa-solid fa-cloud-arrow-up text-2xl mb-2 block" style="color:var(--muted)"></i>Paste URL gambar di atas untuk preview</div>`;
+    }
+}
+function clearImg(){
+    document.getElementById('f-img').value='';
+    previewImg();
+}
+
+/* ===== CRUD: CREATE & UPDATE ===== */
+function openForm(id=null){
+    document.getElementById('cform').reset();document.getElementById('f-id').value='';
+    // Reset preview
+    document.getElementById('img-preview').innerHTML=`<div class="placeholder-text"><i class="fa-solid fa-cloud-arrow-up text-2xl mb-2 block" style="color:var(--muted)"></i>Paste URL gambar di atas untuk preview</div>`;
+    if(id){
+        const c=C.find(x=>x.id===id);if(!c)return;
+        document.getElementById('ftitle').textContent='Edit Konser';
+        document.getElementById('f-id').value=c.id;
+        document.getElementById('f-img').value=c.img||'';
+        document.getElementById('f-nama').value=c.nama;
+        document.getElementById('f-artis').value=c.artis;
+        document.getElementById('f-venue').value=c.venue;
+        document.getElementById('f-tgl').value=c.tanggal;
+        document.getElementById('f-jam').value=c.waktu;
+        document.getElementById('f-kat').value=c.kategori;
+        document.getElementById('f-harga').value=c.harga;
+        document.getElementById('f-kursi').value=c.totalKursi;
+        document.getElementById('f-desc').value=c.deskripsi||'';
+        // Tampilkan preview gambar yang ada
+        if(c.img)previewImg();
+    } else {
+        document.getElementById('ftitle').textContent='Tambah Konser Baru';
+    }
+    opM('m-form');
+}
+function saveC(e){
+    e.preventDefault();
+    const id=document.getElementById('f-id').value;
+    const imgUrl=document.getElementById('f-img').value.trim();
+    const d={nama:document.getElementById('f-nama').value.trim(),artis:document.getElementById('f-artis').value.trim(),venue:document.getElementById('f-venue').value.trim(),tanggal:document.getElementById('f-tgl').value,waktu:document.getElementById('f-jam').value,kategori:document.getElementById('f-kat').value,harga:+document.getElementById('f-harga').value,totalKursi:+document.getElementById('f-kursi').value,deskripsi:document.getElementById('f-desc').value.trim(),img:imgUrl||`https://picsum.photos/seed/concert-${Date.now()}/600/400`};
+    if(id){
+        const idx=C.findIndex(c=>c.id===+id);if(idx!==-1){
+            if(d.totalKursi<C[idx].terjual){toast('Total kursi tidak boleh kurang dari tiket terjual ('+C[idx].terjual+')','error');return;}
+            C[idx]={...C[idx],...d};toast('Konser berhasil diperbarui','success');
+        }
+    } else {
+        C.push({id:nId++,...d,terjual:0});toast('Konser baru berhasil ditambahkan','success');
+    }
+    sv();clM('m-form');
+    if(curV==='admin')renderAdmin();else if(curV==='home')renderHome();else if(curV==='konser')renderKonser();
+}
+
+/* ===== CRUD: DELETE ===== */
+function askDel(id){document.getElementById('d-id').value=id;opM('m-del');}
+function doDel(){
+    const id=+document.getElementById('d-id').value;const c=C.find(x=>x.id===id);
+    if(c&&c.terjual>0){toast('Tidak bisa hapus konser yang sudah memiliki pembelian','error');clM('m-del');return;}
+    C=C.filter(x=>x.id!==id);sv();clM('m-del');toast('Konser berhasil dihapus','success');
+    if(curV==='admin')renderAdmin();else if(curV==='home')renderHome();else if(curV==='konser')renderKonser();
+}
+
+/* ===== PEMBELIAN ===== */
+function openBuy(id){
+    const c=C.find(x=>x.id===id);if(!c)return;if(sisa(c)<=0){toast('Tiket sudah sold out','error');return;}
+    document.getElementById('b-id').value=c.id;document.getElementById('b-qty').value=1;document.getElementById('b-qty').max=sisa(c);document.getElementById('b-max').textContent='(maks. '+sisa(c)+')';
+    document.getElementById('b-nama').value='';document.getElementById('b-email').value='';document.getElementById('b-telp').value='';document.getElementById('b-pay').value='';
+    document.getElementById('b-info').innerHTML=`<div class="flex items-center gap-4"><img src="${c.img}" alt="" class="w-16 h-16 rounded-xl object-cover flex-shrink-0" onerror="this.src='https://picsum.photos/seed/fb${c.id}/100/100'"><div class="flex-1 min-w-0"><h4 class="font-display font-700 truncate">${c.nama}</h4><p class="text-sm" style="color:var(--g3)">${c.artis}</p><div class="flex items-center gap-3 text-xs text-zinc-500 mt-1"><span><i class="fa-solid fa-location-dot mr-1" style="color:var(--w1)"></i>${c.venue}</span><span><i class="fa-regular fa-calendar mr-1" style="color:var(--w1)"></i>${fTgl(c.tanggal)}</span></div></div><div class="text-right flex-shrink-0"><p class="text-[11px] text-zinc-500">Harga</p><p class="font-display font-700 gt-warm">${fRp(c.harga)}</p></div></div>`;
+    calcTotal();opM('m-buy');
+}
+function adjQ(d){const inp=document.getElementById('b-qty'),mx=+inp.max||99;let v=+inp.value+d;v=Math.max(1,Math.min(v,mx));inp.value=v;calcTotal();}
+function calcTotal(){const c=C.find(x=>x.id===+document.getElementById('b-id').value);if(!c)return;document.getElementById('b-total').textContent=fRp((+document.getElementById('b-qty').value||0)*c.harga);}
+function buyTicket(e){
+    e.preventDefault();const id=+document.getElementById('b-id').value;const c=C.find(x=>x.id===id);if(!c)return;
+    const q=+document.getElementById('b-qty').value;if(q<1){toast('Minimal 1 tiket','error');return;}if(q>sisa(c)){toast('Melebihi sisa tiket','error');return;}
+    const telp=document.getElementById('b-telp').value.trim();if(!/^0[0-9]{8,13}$/.test(telp)){toast('Format nomor telepon tidak valid','error');return;}
+    const email=document.getElementById('b-email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Format email tidak valid','error');return;}
+    const inv='MTX-'+nInv;
+    P.push({invoice:inv,concertId:id,nama:document.getElementById('b-nama').value.trim(),email,telp,qty:q,hargaSatuan:c.harga,total:q*c.harga,pay:document.getElementById('b-pay').value,tglBeli:new Date().toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})});
+    c.terjual+=q;nInv++;sv();clM('m-buy');toast('Pembayaran berhasil! Invoice: '+inv,'success');
+    setTimeout(()=>viewTkt(inv),500);
+}
+
+/* ===== TIKET DIGITAL ===== */
+function viewTkt(inv){
+    const p=P.find(x=>x.invoice===inv);if(!p)return;const c=C.find(x=>x.id===p.concertId);
+    const h=inv.split('').reduce((a,b)=>a+b.charCodeAt(0),0);let qr='';
+    for(let r=0;r<9;r++)for(let cl=0;cl<9;cl++){const v=((r*9+cl+h)*7+r*3+cl*11)%5;qr+=`<div class="w-2.5 h-2.5" style="background:${v<2?'var(--w1)':'transparent'}"></div>`;}
+    document.getElementById('tkt-ct').innerHTML=`
+        <div class="p-6 pb-4"><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-md flex items-center justify-center" style="background:linear-gradient(135deg,var(--g1),var(--g3))"><i class="fa-solid fa-music text-white text-[10px]"></i></div><span class="font-display font-800 text-sm">MusikTix</span></div><span class="text-xs text-zinc-500">${p.invoice}</span></div>
+        <h3 class="font-display font-800 text-xl mb-1">${c?c.nama:'Konser Dihapus'}</h3><p class="font-medium" style="color:var(--g3)">${c?c.artis:'-'}</p></div>
+        <div class="tkt-dash"></div>
+        <div class="p-6 pt-4 grid grid-cols-2 gap-4 text-sm">
+            <div><p class="text-[11px] text-zinc-500 uppercase tracking-wider mb-0.5">Tanggal</p><p class="font-medium">${c?fTgl(c.tanggal):'-'}</p></div>
+            <div><p class="text-[11px] text-zinc-500 uppercase tracking-wider mb-0.5">Waktu</p><p class="font-medium">${c?c.waktu+' WIB':'-'}</p></div>
+            <div><p class="text-[11px] text-zinc-500 uppercase tracking-wider mb-0.5">Venue</p><p class="font-medium">${c?c.venue:'-'}</p></div>
+            <div><p class="text-[11px] text-zinc-500 uppercase tracking-wider mb-0.5">Kategori</p><p class="font-medium">${c?c.kategori:'-'}</p></div>
+            <div><p class="text-[11px] text-zinc-500 uppercase tracking-wider mb-0.5">Nama</p><p class="font-medium">${p.nama}</p></div>
+            <div><p class="text-[11px] text-zinc-500 uppercase tracking-wider mb-0.5">Jumlah</p><p class="font-medium">${p.qty} tiket</p></div>
+        </div>
+        <div class="tkt-dash"></div>
+        <div class="p-6 pt-4 flex items-center justify-between"><div><p class="text-[11px] text-zinc-500 uppercase tracking-wider mb-0.5">Total</p><p class="font-display font-800 text-xl gt-warm">${fRp(p.total)}</p></div><div class="grid grid-cols-9 gap-[2px]">${qr}</div></div>`;
+    opM('m-tkt');
+}
+
+/* ===== MODAL HELPERS ===== */
+function opM(id){const el=document.getElementById(id);el.classList.remove('hidden');el.classList.add('flex');document.body.style.overflow='hidden';setTimeout(()=>{const f=el.querySelector('input,button,select,textarea');if(f)f.focus();},100);}
+function clM(id){const el=document.getElementById(id);el.classList.add('hidden');el.classList.remove('flex');document.body.style.overflow='';}
+document.addEventListener('click',e=>{if(e.target.style.backdropFilter&&e.target.classList.contains('flex')){e.target.classList.add('hidden');e.target.classList.remove('flex');document.body.style.overflow='';}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.fixed.flex').forEach(m=>{m.classList.add('hidden');m.classList.remove('flex');});document.body.style.overflow='';}});
+
+/* ===== INIT ===== */
+document.addEventListener('DOMContentLoaded',()=>{ld();loadTheme();setF('semua');go('home');});
+</script>
+</body>
+</html>
